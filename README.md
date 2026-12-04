@@ -9,7 +9,7 @@ Plain HTML, CSS & JavaScript. No build step, no dependencies, no framework, no p
 ## Pages
 
 - `index.html` - introduction, profile summary, headline numbers, three focus areas & six selected projects
-- `projects/index.html` - all 65 non-fork GitHub projects, split into security & forensics, AI & machine learning, systems & tooling, & coursework, with filter buttons
+- `projects/index.html` - all 68 non-fork GitHub projects, split into security & forensics, AI & machine learning, systems & tooling, & coursework, with filter buttons
 - `experience/index.html` - education, work, the nine skill areas, competition results, leadership & volunteering, & referees
 - `contact/index.html` - contact channels & the kind of work I am looking for
 
