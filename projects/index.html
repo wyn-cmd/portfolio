@@ -147,10 +147,10 @@ try {
 <p class="count" data-count aria-live="polite">Showing 68 of 68 projects.</p>
 <p class="pin-note"><svg class="ico ico--l " aria-hidden="true" focusable="false"><use href="#l-pin"/></svg><span>The repos pinned on my GitHub profile come first.</span></p>
 <div class="proj-list" id="proj-list">
-<details class="proj proj--pinned" data-category="systems" data-peek data-index="2" data-name="libertum" data-desc="Desktop word processor in Rust for long manuscripts, running on Windows, macOS and Linux, editing ODT and DOCX directly and exporting PDF, EPUB and AO3-ready HTML." data-area="Systems & tooling" data-lang="Rust" data-lang-icon="s-rust" data-repo="libertum" data-tags="GUI, Editor" data-pinned>
+<details class="proj proj--pinned" data-category="systems" data-peek data-index="2" data-name="libertum" data-desc="Desktop word processor in Rust for long manuscripts, running on Windows, macOS and Linux, editing ODT, DOCX, RTF, Markdown and HTML directly and exporting PDF, PDF/A-2b, EPUB 3 and AO3-ready HTML." data-area="Systems & tooling" data-lang="Rust" data-lang-icon="s-rust" data-repo="libertum" data-tags="GUI, Editor" data-pinned>
 <summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-file-pen-line"/></svg><span class="proj__title">libertum</span><svg class="ico ico--l proj__pin" aria-hidden="true" focusable="false"><use href="#l-pin"/></svg><span class="sr-only">Pinned on GitHub</span></span><span class="proj__area">Systems & tooling</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-rust"/></svg><span>Rust</span></span></span></summary>
 <div class="proj__panel">
-<p>Desktop word processor for long manuscripts, written in Rust and running on Windows, macOS and Linux. It opens and saves ODT and DOCX directly, reads and writes RTF, Markdown and HTML, imports EPUB files and AO3 downloads, and keeps its own .lbtd format for documents the interchange formats cannot hold, with a live table of contents, footnotes and cross-references and tables that split across pages with repeating header rows. The largest document it has been tested against is a 343-page novel with footnotes, images and a table of contents, and export covers PDF, PDF/A-2b, EPUB 3 and AO3-ready HTML.</p>
+<p>Desktop word processor for long manuscripts, written in Rust and running on Windows, macOS and Linux. It opens and saves ODT and DOCX directly, reads and writes RTF, Markdown and HTML, imports EPUB files and AO3 downloads, and keeps its own .lbtd format for documents the interchange formats cannot hold, with a live table of contents, footnotes and cross-references and tables that split across pages with repeating header rows. The largest document it has been tested against is a 343-page novel with footnotes, images and a table of contents, and export covers PDF, PDF/A-2b, EPUB 3 and AO3-ready HTML. A pageless mode shows the document as one long column, and the settings include a frame rate limit so the window stays responsive on older hardware.</p>
 <p class="proj__tags">GUI, Editor</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/libertum" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
@@ -195,26 +195,26 @@ try {
 <p class="proj__src"><a href="https://github.com/wyn-cmd/agent-skill-audit" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
-<details class="proj" data-category="security" data-peek data-index="0" data-name="entropy-scan" data-desc="Sliding-window Shannon entropy mapper that measures byte distribution to locate packed, compressed or encrypted regions inside binary files." data-area="Security & forensics" data-lang="Python" data-lang-icon="s-python" data-repo="entropy-scan" data-tags="Forensics, Entropy">
+<details class="proj" data-category="security" data-peek data-index="0" data-name="entropy-scan" data-desc="Sliding-window Shannon entropy mapper that finds packed, compressed or encrypted regions inside a file and reports where they start and how long they run." data-area="Security & forensics" data-lang="Python" data-lang-icon="s-python" data-repo="entropy-scan" data-tags="Forensics, Entropy">
 <summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-fingerprint"/></svg><span class="proj__title">entropy-scan</span></span><span class="proj__area">Security & forensics</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-python"/></svg><span>Python</span></span></span></summary>
 <div class="proj__panel">
-<p>Sliding-window Shannon entropy mapper that measures byte distribution to locate packed, compressed or encrypted regions inside binary files.</p>
+<p>Slides a window over a file, measures Shannon entropy for each window and merges the hot ones into regions you can open in a hex editor. Text and structured records sit around 4 to 5 bits per byte, while random data, compressed streams and encrypted payloads sit near 7.8 to 8.0, and anything in between is worth a second look. The window size and stride are arguments, smaller windows catch shorter payloads at the cost of a noisier result, and the output comes as a table or as JSON. Exit codes separate a clean scan, an unreadable file and a hit under the fail-on-hit flag, so it can gate a pipeline.</p>
 <p class="proj__tags">Forensics, Entropy</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/entropy-scan" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
-<details class="proj" data-category="systems" data-peek data-index="1" data-name="csv-preflight" data-desc="Zero-dependency precheck utility that validates CSV encoding, delimiter consistency, ragged rows and duplicate headers before data ingestion pipelines run." data-area="Systems & tooling" data-lang="Python" data-lang-icon="s-python" data-repo="csv-preflight" data-tags="CLI, Validation">
+<details class="proj" data-category="systems" data-peek data-index="1" data-name="csv-preflight" data-desc="Zero-dependency precheck utility that reads a CSV file before anything parses it: encoding, delimiter, ragged rows, duplicate or blank headers, NUL bytes and mixed line endings, with a CI friendly exit code." data-area="Systems & tooling" data-lang="Python" data-lang-icon="s-python" data-repo="csv-preflight" data-tags="CLI, Validation">
 <summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-file-search"/></svg><span class="proj__title">csv-preflight</span></span><span class="proj__area">Systems & tooling</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-python"/></svg><span>Python</span></span></span></summary>
 <div class="proj__panel">
-<p>Zero-dependency precheck utility that validates CSV encoding, delimiter consistency, ragged rows and duplicate headers before data ingestion pipelines run.</p>
+<p>Zero-dependency precheck utility that reads a CSV file once and reports every structural problem that would otherwise make a parser fail halfway through: the encoding, the delimiter it guessed, duplicate or blank header names, rows with the wrong field count, blank records, NUL bytes and mixed line endings. Output is line-numbered, so a message about row 40 points at line 40 even when earlier fields contain embedded newlines, and the exit code is meant for CI, which turns a broken export into a failed pipeline instead of an empty dataframe downstream. Most CSV failures are cheap to detect and expensive to debug, and that asymmetry is the argument for checking the file before pandas sees it.</p>
 <p class="proj__tags">CLI, Validation</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/csv-preflight" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
-<details class="proj" data-category="systems" data-peek data-index="3" data-name="svg-icons" data-desc="Collection of lightweight SVG icons crafted for clean integration across web projects and custom dashboards without bloated asset libraries." data-area="Systems & tooling" data-lang="SVG" data-lang-icon="s-svg" data-repo="svg-icons" data-tags="Design, UI">
+<details class="proj" data-category="systems" data-peek data-index="3" data-name="svg-icons" data-desc="Five small SVG icon families drawn for a security tool interface, a shield check, a document seal, a badge seal, an agent visor and a hex audit lens, each with a PNG preview." data-area="Systems & tooling" data-lang="SVG" data-lang-icon="s-svg" data-repo="svg-icons" data-tags="Design, UI">
 <summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-shapes"/></svg><span class="proj__title">svg-icons</span></span><span class="proj__area">Systems & tooling</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-svg"/></svg><span>SVG</span></span></span></summary>
 <div class="proj__panel">
-<p>Collection of lightweight SVG icons crafted for clean integration across web projects and custom dashboards without bloated asset libraries.</p>
+<p>Icon work drawn for a security tool interface: a shield with a check, a document with a seal, a badge seal, an agent visor and a hex audit lens, each as a hand-written SVG with a PNG preview beside it. Every file is plain shapes and gradients with no embedded raster and no icon library, small enough to drop into a page or a dashboard directly and edit by hand when the palette changes.</p>
 <p class="proj__tags">Design, UI</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/svg-icons" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
@@ -523,10 +523,10 @@ try {
 <p class="proj__src"><a href="https://github.com/wyn-cmd/S.I.D" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
-<details class="proj" data-category="systems" data-peek data-index="47" data-name="simple-http-webserver" data-desc="A small HTTP server written in Python to see what a framework hides: request parsing, routing, status codes &amp; response headers, all by hand." data-area="Systems & tooling" data-lang="Python" data-lang-icon="s-python" data-repo="simple-http-webserver" data-tags="HTTP, Networking">
+<details class="proj" data-category="systems" data-peek data-index="47" data-name="simple-http-webserver" data-desc="A small HTTP server written in Python to see what a framework hides: sockets, request parsing, status codes and response headers, all by hand." data-area="Systems & tooling" data-lang="Python" data-lang-icon="s-python" data-repo="simple-http-webserver" data-tags="HTTP, Networking">
 <summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-globe"/></svg><span class="proj__title">simple-http-webserver</span></span><span class="proj__area">Systems & tooling</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-python"/></svg><span>Python</span></span></span></summary>
 <div class="proj__panel">
-<p>A small HTTP server written in Python to see what a framework hides: request parsing, routing, status codes &amp; response headers, all by hand.</p>
+<p>A small HTTP server written in Python to see what a framework hides: sockets, request parsing, routing, status codes and response headers, all by hand, serving a single index page. There is a test file next to the server, so the behaviour is pinned rather than eyeballed. Standard library only, no dependencies.</p>
 <p class="proj__tags">HTTP, Networking</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/simple-http-webserver" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
@@ -539,11 +539,11 @@ try {
 <p class="proj__src"><a href="https://github.com/wyn-cmd/Web-Post-Scraper" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
-<details class="proj" data-category="systems" data-peek data-index="49" data-name="IDE_code" data-desc="Code from a school project to build an integrated development environment, covering the editor side of the problem rather than the language side." data-area="Systems & tooling" data-lang="C++" data-lang-icon="s-cplusplus" data-repo="IDE_code" data-tags="Tooling">
+<details class="proj" data-category="systems" data-peek data-index="49" data-name="IDE_code" data-desc="Occupancy counter for a school engineering project: an Arduino reads pressure plates at two doors, tracks who is in the room and swings a servo to block entry at capacity." data-area="Systems & tooling" data-lang="C++" data-lang-icon="s-cplusplus" data-repo="IDE_code" data-tags="Arduino, Hardware">
 <summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-code-xml"/></svg><span class="proj__title">IDE_code</span></span><span class="proj__area">Systems & tooling</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-cplusplus"/></svg><span>C++</span></span></span></summary>
 <div class="proj__panel">
-<p>Code from a school project to build an integrated development environment, covering the editor side of the problem rather than the language side.</p>
-<p class="proj__tags">Tooling</p>
+<p>Code for a school IDE Maker project that counts how many people are in a room: an Arduino reads pressure plates at two doors, works out whether each press is an entry or an exit, and turns a servo to block one door once the room reaches its limit. The reason for a microcontroller rather than someone with a clipboard is written up as part of the project, since counting is exactly the kind of simple task where human attention drifts and a fixed set of rules does not. Early hardware work rather than an editor, kept here because the reasoning about the problem still reads well.</p>
+<p class="proj__tags">Arduino, Hardware</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/IDE_code" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
@@ -619,50 +619,50 @@ try {
 <p class="proj__src"><a href="https://github.com/wyn-cmd/Sunshine-Farm" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
-<details class="proj" data-category="coursework" data-peek data-index="59" data-name="term-project" data-desc="A cooking recipe website built with hand-written HTML &amp; CSS for a term project, laid out before I knew what a framework was." data-area="Coursework" data-lang="HTML" data-lang-icon="s-html5" data-repo="term-project" data-tags="Web">
+<details class="proj" data-category="coursework" data-peek data-index="59" data-name="term-project" data-desc="A cooking recipe website built with hand-written HTML and CSS for a term project, one static page per recipe, laid out before I knew what a framework was." data-area="Coursework" data-lang="HTML" data-lang-icon="s-html5" data-repo="term-project" data-tags="Web">
 <summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-globe"/></svg><span class="proj__title">term-project</span></span><span class="proj__area">Coursework</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-html5"/></svg><span>HTML</span></span></span></summary>
 <div class="proj__panel">
-<p>A cooking recipe website built with hand-written HTML &amp; CSS for a term project, laid out before I knew what a framework was.</p>
+<p>A cooking recipe website built with hand-written HTML and CSS for a term project, laid out before I knew what a framework was. The recipes live as static pages under their own folder with their own images and stylesheet, and the whole thing ships as plain files with no build step, which is why it still opens in a browser without anything installed.</p>
 <p class="proj__tags">Web</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/term-project" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
-<details class="proj" data-category="coursework" data-peek data-index="60" data-name="web" data-desc="A small hand-written HTML site, kept around as a marker of where the web work started." data-area="Coursework" data-lang="HTML" data-lang-icon="s-html5" data-repo="web" data-tags="Web">
+<details class="proj" data-category="coursework" data-peek data-index="60" data-name="web" data-desc="A hand-written HTML site from early web work, header, layout, animations and all, kept as a marker of where this started." data-area="Coursework" data-lang="HTML" data-lang-icon="s-html5" data-repo="web" data-tags="Web">
 <summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-globe"/></svg><span class="proj__title">web</span></span><span class="proj__area">Coursework</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-html5"/></svg><span>HTML</span></span></span></summary>
 <div class="proj__panel">
-<p>A small hand-written HTML site, kept around as a marker of where the web work started.</p>
+<p>A hand-written HTML and CSS site from early web work: a favourite games page with its own header, layout and CSS animations, plus the Jekyll config it carried when it first went up on GitHub Pages. No framework and no build step, which is the point of keeping it around as a marker of where the web work started.</p>
 <p class="proj__tags">Web</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/web" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
-<details class="proj" data-category="security" data-peek data-index="99" data-name="http-headers-audit" data-desc="Lightweight, pure Python CLI tool and library for auditing HTTP response headers against security best practices." data-area="Security & forensics" data-lang="Python" data-lang-icon="s-python" data-repo="http-headers-audit" data-tags="Security, CLI, Python">
+<details class="proj" data-category="security" data-peek data-index="99" data-name="http-headers-audit" data-desc="Pure Python CLI and library that audits HTTP response headers for missing or weak CSP, HSTS, X-Frame-Options and X-Content-Type-Options, with severity scoring and remediation notes." data-area="Security & forensics" data-lang="Python" data-lang-icon="s-python" data-repo="http-headers-audit" data-tags="Security, CLI, Python">
 <summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-shield"/></svg><span class="proj__title">http-headers-audit</span></span><span class="proj__area">Security & forensics</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-python"/></svg><span>Python</span></span></span></summary>
 <div class="proj__panel">
-<p>Lightweight, pure Python CLI tool and library for auditing HTTP response headers against security best practices such as Content Security Policy, Strict Transport Security, X-Frame-Options, and X-Content-Type-Options.</p>
+<p>Pure Python CLI and library that fetches a URL with urllib, with no external dependencies, and grades the response headers that decide how a browser will treat the page: Content Security Policy, Strict Transport Security, X-Frame-Options, X-Content-Type-Options and X-XSS-Protection. Each finding comes back in a structured report with a severity score and a remediation suggestion, so the output is a to-do list rather than a wall of headers, and the library surface lets the same checks run inside a larger scan. There is a full unittest suite alongside the CLI.</p>
 <p class="proj__tags">Security, CLI, Python</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/http-headers-audit" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
-<details class="proj" data-category="systems" data-peek data-index="100" data-name="srt-lint" data-desc="Check SRT subtitle files for timing overlap, line length and readability problems before playback or rendering." data-area="Systems & tooling" data-lang="Python" data-lang-icon="s-python" data-repo="srt-lint" data-tags="CLI, Validation, Python">
+<details class="proj" data-category="systems" data-peek data-index="100" data-name="srt-lint" data-desc="Check SRT subtitle files for timing overlap, short cues, characters per second and line length, exiting non-zero when a cue breaks the rules." data-area="Systems & tooling" data-lang="Python" data-lang-icon="s-python" data-repo="srt-lint" data-tags="CLI, Validation, Python">
 <summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-file-search"/></svg><span class="proj__title">srt-lint</span></span><span class="proj__area">Systems & tooling</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-python"/></svg><span>Python</span></span></span></summary>
 <div class="proj__panel">
-<p>Check SRT subtitle files for timing overlap, line length and readability problems before playback or rendering, exiting non-zero when cues violate standards.</p>
+<p>Small command line checker for SRT files that reports every cue breaking a common timing or readability rule: an overlap with the cue before it, a cue shorter than the minimum, a characters per second rate above the reading limit, or a line wider than the safe width. Each finding names the line number of the offending block, the thresholds are tunable on the command line, and the exit code is non-zero so it can sit in a hook or a batch script. Subtitle files drift and players render the drift happily, so nothing complains until a viewer does; this complains first. Standard library only.</p>
 <p class="proj__tags">CLI, Validation, Python</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/srt-lint" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
-<details class="proj" data-category="systems" data-peek data-index="101" data-name="clockfold" data-desc="Classify, resolve and expand local clock readings around daylight saving transitions so scheduled tasks and daily jobs do not fire twice or vanish." data-area="Systems & tooling" data-lang="Python" data-lang-icon="s-python" data-repo="clockfold" data-tags="Scheduling, Python">
+<details class="proj" data-category="systems" data-peek data-index="101" data-name="clockfold" data-desc="Classify, resolve and expand local clock readings around daylight saving transitions so daily jobs do not fire twice or vanish." data-area="Systems & tooling" data-lang="Python" data-lang-icon="s-python" data-repo="clockfold" data-tags="Scheduling, Python">
 <summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-cpu"/></svg><span class="proj__title">clockfold</span></span><span class="proj__area">Systems & tooling</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-python"/></svg><span>Python</span></span></span></summary>
 <div class="proj__panel">
-<p>Classify, resolve and expand local clock readings around daylight saving transitions so scheduled tasks and daily jobs do not fire twice or vanish.</p>
+<p>Small standard-library tool for the two clock readings that break scheduled jobs: the wall time that happens twice when a zone leaves daylight saving, and the wall time that never happens when it enters. Both fail silently, and a cron line never hints that the day is different. clockfold classifies a reading as ambiguous or nonexistent, shows the offsets either side of the transition, resolves it under a policy, and expands a daily schedule into concrete UTC instants so you can see what would actually run. Python 3.9 or newer, no dependencies, with the zone database coming from the system tzdata through zoneinfo.</p>
 <p class="proj__tags">Scheduling, Python</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/clockfold" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
-<details class="proj" data-category="security" data-peek data-index="102" data-name="zip-audit" data-desc="Inspect zip archives for path traversal, symlink entries, duplicate names and zip bombs without extracting anything." data-area="Security & forensics" data-lang="Python" data-lang-icon="s-python" data-repo="zip-audit" data-tags="Security, Forensics, Python">
+<details class="proj" data-category="security" data-peek data-index="102" data-name="zip-audit" data-desc="Inspect zip archives for path traversal, absolute paths, symlink entries, duplicate and case colliding names and zip bombs without extracting anything." data-area="Security & forensics" data-lang="Python" data-lang-icon="s-python" data-repo="zip-audit" data-tags="Security, Forensics, Python">
 <summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-fingerprint"/></svg><span class="proj__title">zip-audit</span></span><span class="proj__area">Security & forensics</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-python"/></svg><span>Python</span></span></span></summary>
 <div class="proj__panel">
-<p>Inspect zip archives for path traversal, symlink entries, duplicate names and zip bombs without extracting anything.</p>
+<p>A single file, dependency free checker that reads a zip archive's central directory and reports what makes extracting an untrusted archive dangerous: entries that climb out of the target directory, entries starting with a slash or a drive letter, symlink entries a second pass can write through, duplicate and case colliding names, encrypted members, and compression ratios or declared sizes that point at a zip bomb. Members are never expanded, so it is safe to point at a hostile file and finishes in milliseconds however large the archive claims to be; the size and ratio numbers are what the archive declares, and a lying archive is itself a finding. Severity is graded high, medium or low, JSON output drops straight into a CI step or a pre-extraction hook, and only zip is supported rather than pretending to parse tar, 7z or rar.</p>
 <p class="proj__tags">Security, Forensics, Python</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/zip-audit" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
