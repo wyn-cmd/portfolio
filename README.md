@@ -8,8 +8,8 @@ Plain HTML, CSS & JavaScript. No build step, no dependencies, no framework, no p
 
 ## Pages
 
-- `index.html` - introduction, profile summary, six selected projects, featured Libertum showcase, three focus areas & event highlights
-- `projects/index.html` - all 67 non-fork GitHub projects, split into security & forensics, AI & machine learning, systems & tooling, & coursework, with filter buttons, grep search & deep links (e.g. `projects/#libertum`)
+- `index.html` - introduction, profile summary, six selected projects, featured Libertum & Miso Chat showcases, three focus areas & event highlights
+- `projects/index.html` - all 67 non-fork GitHub projects, split into security & forensics, AI & machine learning, systems & tooling, & coursework, with filter buttons, grep search & deep links (e.g. `projects/#libertum`, `projects/#miso-chat`)
 - `experience/index.html` - education, work, the ten skill areas, competition results, leadership & volunteering, & referees
 - `contact/index.html` - contact channels & the kind of work I am looking for
 
