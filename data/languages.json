@@ -1,0 +1,161 @@
+{
+  "minPercent": 2,
+  "repos": {
+    "agent-residue": [
+      "Python"
+    ],
+    "agent-skill-audit": [
+      "Python",
+      "Shell"
+    ],
+    "AITT-Assignment": [
+      "Jupyter Notebook"
+    ],
+    "authlog-sessions": [
+      "Python"
+    ],
+    "character-forge": [
+      "Python"
+    ],
+    "corrupter": [
+      "Python"
+    ],
+    "cron-lint": [
+      "Python"
+    ],
+    "csv-preflight": [
+      "Python"
+    ],
+    "dirguard": [
+      "Python"
+    ],
+    "docstring-guard": [
+      "Python"
+    ],
+    "entropy-scan": [
+      "Python"
+    ],
+    "env-audit": [
+      "Python"
+    ],
+    "evtx-triage": [
+      "Python"
+    ],
+    "glyph-audit": [
+      "Python"
+    ],
+    "GuardAIn": [
+      "Python"
+    ],
+    "har-sanitize": [
+      "Python"
+    ],
+    "Honeypotplusplus": [
+      "Python"
+    ],
+    "IDE_code": [
+      "C++",
+      "Python"
+    ],
+    "ignore-drift": [
+      "Python"
+    ],
+    "Incident-Narrator": [
+      "Python"
+    ],
+    "incident-timeline": [
+      "Python"
+    ],
+    "libertum": [
+      "Rust"
+    ],
+    "LLM-SSH-Honeypot": [
+      "Python"
+    ],
+    "logsentinel": [
+      "Python"
+    ],
+    "Machine-Predictor": [
+      "Python"
+    ],
+    "mcp-config-audit": [
+      "Python"
+    ],
+    "md-anchor-lint": [
+      "Python"
+    ],
+    "mftparse-cpp": [
+      "C++"
+    ],
+    "miso-chat": [
+      "Python",
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ],
+    "net-pulse": [
+      "Python"
+    ],
+    "NTFS-MFT-parser": [
+      "Python"
+    ],
+    "Pagewren": [
+      "C++",
+      "CMake"
+    ],
+    "pcap-triage": [
+      "Python"
+    ],
+    "pool-odds": [
+      "Python"
+    ],
+    "port-sentinel": [
+      "C++"
+    ],
+    "prime-keys": [
+      "Python"
+    ],
+    "pyAesBrute": [
+      "Python"
+    ],
+    "pyvault": [
+      "Python"
+    ],
+    "rag-from-scratch": [
+      "Python"
+    ],
+    "S.I.D": [
+      "C++"
+    ],
+    "senitel": [
+      "Python",
+      "Shell"
+    ],
+    "sift-agent": [
+      "Python"
+    ],
+    "simple-http-webserver": [
+      "Python",
+      "HTML"
+    ],
+    "sqlite-carve": [
+      "Python"
+    ],
+    "To-Orpheus-Or-Not": [
+      "Python"
+    ],
+    "url-redirect-tracer": [
+      "Python"
+    ],
+    "vnds-converter": [
+      "Python",
+      "Shell"
+    ],
+    "Web-Post-Scraper": [
+      "Python"
+    ],
+    "workflow-pin-audit": [
+      "Python"
+    ]
+  }
+}

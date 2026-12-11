@@ -12,12 +12,24 @@
 
     var themeButtons = document.querySelectorAll("[data-theme-toggle]");
 
+    function paintThemeImages() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        document.querySelectorAll("img[data-src-dark][data-src-light]").forEach(function (img) {
+            var next = isDark ? img.getAttribute("data-src-dark") : img.getAttribute("data-src-light");
+            if (next && img.getAttribute("src") !== next) {
+                img.setAttribute("src", next);
+            }
+        });
+    }
+
     function paintThemeButton() {
         var isDark = root.getAttribute("data-theme") === "dark";
         themeButtons.forEach(function (btn) {
             btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
             btn.setAttribute("aria-pressed", isDark ? "true" : "false");
         });
+        paintThemeImages();
+        document.dispatchEvent(new CustomEvent("themechange"));
     }
 
     themeButtons.forEach(function (btn) {
@@ -60,18 +72,87 @@
     /* ---- Project filter and grep -------------------------------- */
 
     var filters = document.querySelectorAll("[data-filter]");
-    var projects = document.querySelectorAll("[data-category]");
+    var projects = Array.prototype.slice.call(document.querySelectorAll("[data-category]"));
     var empty = document.querySelector("[data-empty]");
     var count = document.querySelector("[data-count]");
     var grep = document.getElementById("grep");
+    var grepClear = document.querySelector("[data-grep-clear]");
     var wanted = "all";
 
     projects.forEach(function (item) {
         item.setAttribute("data-haystack", item.textContent.toLowerCase().replace(/\s+/g, " "));
+        var titleEl = item.querySelector(".proj__title");
+        var tagsEl = item.querySelector(".proj__tags");
+        if (titleEl) { titleEl.setAttribute("data-raw", titleEl.textContent); }
+        if (tagsEl) { tagsEl.setAttribute("data-raw", tagsEl.textContent); }
+
+        /* Inject a Copy link button into each project panel */
+        var name = item.getAttribute("data-name");
+        var srcRow = item.querySelector(".proj__src");
+        if (name && srcRow && !srcRow.querySelector(".proj__copy")) {
+            srcRow.classList.add("proj__links");
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "proj__copy";
+            btn.textContent = "Copy link";
+            btn.setAttribute("aria-label", "Copy direct link to " + name);
+            btn.addEventListener("click", function () {
+                var url = location.origin + location.pathname + "#" + encodeURIComponent(name);
+                if (location.protocol === "file:") {
+                    url = location.href.split("#")[0] + "#" + encodeURIComponent(name);
+                }
+                function done() {
+                    btn.textContent = "Copied";
+                    btn.classList.add("is-copied");
+                    window.setTimeout(function () {
+                        btn.textContent = "Copy link";
+                        btn.classList.remove("is-copied");
+                    }, 1600);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(done).catch(function () {
+                        location.hash = encodeURIComponent(name);
+                        done();
+                    });
+                } else {
+                    location.hash = encodeURIComponent(name);
+                    done();
+                }
+            });
+            srcRow.appendChild(btn);
+        }
     });
+
+    function highlightEl(el, q) {
+        if (!el) { return; }
+        var raw = el.getAttribute("data-raw");
+        if (raw === null) { return; }
+        if (!q) {
+            el.textContent = raw;
+            return;
+        }
+        var low = raw.toLowerCase();
+        var idx = low.indexOf(q);
+        if (idx === -1) {
+            el.textContent = raw;
+            return;
+        }
+        el.textContent = "";
+        var pos = 0;
+        while (idx !== -1) {
+            if (idx > pos) { el.appendChild(document.createTextNode(raw.slice(pos, idx))); }
+            var mark = document.createElement("mark");
+            mark.textContent = raw.slice(idx, idx + q.length);
+            el.appendChild(mark);
+            pos = idx + q.length;
+            idx = low.indexOf(q, pos);
+        }
+        if (pos < raw.length) { el.appendChild(document.createTextNode(raw.slice(pos))); }
+    }
 
     function applyProjects() {
         var q = grep ? grep.value.trim().toLowerCase() : "";
+        if (grepClear) { grepClear.hidden = !q; }
         var shown = 0;
         projects.forEach(function (item) {
             var catOk = wanted === "all" || item.getAttribute("data-category") === wanted;
@@ -80,6 +161,8 @@
             item.hidden = !match;
             if (match) {
                 shown += 1;
+                highlightEl(item.querySelector(".proj__title"), q);
+                highlightEl(item.querySelector(".proj__tags"), q);
             } else {
                 item.removeAttribute("open");
             }
@@ -114,6 +197,13 @@
                     grep.blur();
                 }
             });
+            if (grepClear) {
+                grepClear.addEventListener("click", function () {
+                    grep.value = "";
+                    applyProjects();
+                    grep.focus();
+                });
+            }
             document.addEventListener("keydown", function (e) {
                 var t = e.target;
                 var typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
@@ -171,6 +261,52 @@
     }, { passive: true });
     paintProgress();
 
+    /* ---- Language icon lookup & multi-language renderer ------------------ */
+
+    var LANG_ICONS = {
+        "Python": "s-python",
+        "Rust": "s-rust",
+        "C++": "s-cplusplus",
+        "C#": "s-csharp",
+        "HTML": "s-html5",
+        "CSS": "s-css",
+        "JavaScript": "s-javascript",
+        "TypeScript": "s-typescript",
+        "Jupyter Notebook": "s-jupyter",
+        "Markdown": "s-markdown",
+        "SVG": "s-svg",
+        "Shell": "l-terminal",
+        "PowerShell": "l-terminal",
+        "Batchfile": "l-terminal"
+    };
+
+    function langIconFor(name, fallback) {
+        if (LANG_ICONS[name]) { return LANG_ICONS[name]; }
+        if (fallback && /^[a-z]-[a-z0-9-]+$/.test(fallback)) { return fallback; }
+        return "l-code-xml";
+    }
+
+    function makeLangSpan(name, fallbackIcon) {
+        var id = langIconFor(name, fallbackIcon);
+        var kind = id.charAt(0) === "s" ? "s" : "l";
+        var span = document.createElement("span");
+        span.className = "lang";
+        span.innerHTML = '<svg class="ico ico--' + kind + ' lang__icon" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>';
+        var label = document.createElement("span");
+        label.textContent = name;
+        span.appendChild(label);
+        return span;
+    }
+
+    function makeLangList(langs, fallbackIcon) {
+        var wrap = document.createElement("span");
+        wrap.className = "lang-list";
+        langs.forEach(function (name, idx) {
+            wrap.appendChild(makeLangSpan(name, idx === 0 ? fallbackIcon : null));
+        });
+        return wrap;
+    }
+
     /* ---- Peek bubble ---- */
 
     (function peek() {
@@ -207,11 +343,22 @@
             desc.textContent = d.desc || "";
             tags.textContent = d.tags || "";
             tags.hidden = !d.tags;
-            var id = /^[a-z]-[a-z0-9]+$/.test(d.langIcon || "") ? d.langIcon : "l-code-xml";
-            var kind = id.charAt(0) === "s" ? "s" : "l";
-            lang.innerHTML = '<svg class="ico ico--' + kind + '" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>';
-            lang.appendChild(document.createTextNode(d.lang || ""));
-            var url = "https://opengraph.githubassets.com/1/wyn-cmd/" + encodeURIComponent(d.repo || "");
+            lang.innerHTML = "";
+            var langs = (d.langs || "").split(",").map(function (s) { return s.trim(); }).filter(function (s) { return s && s.toLowerCase() !== "other"; });
+            if (!langs.length && d.lang && d.lang.toLowerCase() !== "other") { langs = [d.lang]; }
+            langs.forEach(function (lName, idx) {
+                var id = langIconFor(lName, idx === 0 ? d.langIcon : null);
+                var kind = id.charAt(0) === "s" ? "s" : "l";
+                var item = document.createElement("span");
+                item.className = "lang";
+                item.innerHTML = '<svg class="ico ico--' + kind + '" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>';
+                item.appendChild(document.createTextNode(lName));
+                lang.appendChild(item);
+            });
+            var isDark = root.getAttribute("data-theme") === "dark";
+            var shotUrl = (isDark ? d.shotDark : d.shotLight) || d.shot;
+            var url = shotUrl || ("https://opengraph.githubassets.com/1/wyn-cmd/" + encodeURIComponent(d.repo || ""));
+            tip.classList.toggle("peek--custom-shot", !!shotUrl);
             if (img.getAttribute("src") !== url) {
                 img.classList.remove("is-loaded");
                 tip.classList.remove("peek--noshot");
@@ -325,6 +472,16 @@
             return m ? m[0].trim() : (t.length > 150 ? t.slice(0, 147).replace(/\s+\S*$/, "") + "..." : t);
         }
 
+        function shortArea(area) {
+            var map = {
+                "Systems & tooling": "Tooling",
+                "AI & machine learning": "AI & ML",
+                "Security & forensics": "Security",
+                "Coursework": "Coursework"
+            };
+            return map[area] || area || "";
+        }
+
         function rebuildHome(tbody, names, projectsUrl) {
             var current = Array.prototype.slice.call(tbody.querySelectorAll("tr[data-peek]"))
                 .map(function (r) { return r.getAttribute("data-name"); });
@@ -344,15 +501,20 @@
                     doc.querySelectorAll("details.proj").forEach(function (x) { if (x.getAttribute("data-name") === n) { d = x; } });
                     if (!d) { return; }
                     var tr = document.createElement("tr");
-                    ["name", "desc", "area", "lang", "lang-icon", "repo", "tags", "index"].forEach(function (k) {
-                        tr.setAttribute("data-" + k, d.getAttribute("data-" + k) || "");
+                    ["name", "desc", "area", "lang", "langs", "lang-icon", "repo", "live", "tags", "index"].forEach(function (k) {
+                        var v = d.getAttribute("data-" + k);
+                        if (v !== null) { tr.setAttribute("data-" + k, v); }
+                    });
+                    ["shot", "shot-dark", "shot-light"].forEach(function (sk) {
+                        var sv = d.getAttribute("data-" + sk);
+                        if (sv) { tr.setAttribute("data-" + sk, sv.replace(/^\.\.\//, "")); }
                     });
                     tr.setAttribute("data-peek", "");
                     tr.setAttribute("data-pinned", "");
                     var th = document.createElement("th");
                     th.setAttribute("scope", "row");
                     var a = document.createElement("a");
-                    var srcLink = d.querySelector(".proj__src a");
+                    var srcLink = d.querySelector('.proj__src a[href*="github.com"]') || d.querySelector(".proj__src a");
                     a.href = srcLink ? srcLink.href : "https://github.com/wyn-cmd/" + encodeURIComponent(n);
                     a.target = "_blank";
                     a.rel = "noopener";
@@ -361,13 +523,29 @@
                     var nm = document.createElement("span");
                     nm.textContent = n;
                     a.appendChild(nm);
-                    th.appendChild(a);
+                    var liveUrl = d.getAttribute("data-live");
+                    if (liveUrl) {
+                        var wrap = document.createElement("span");
+                        wrap.className = "proj-row-links";
+                        wrap.appendChild(a);
+                        var liveA = document.createElement("a");
+                        liveA.className = "live-pill";
+                        liveA.href = liveUrl;
+                        liveA.target = "_blank";
+                        liveA.rel = "noopener";
+                        liveA.setAttribute("aria-label", "Visit " + n + " live webpage");
+                        liveA.innerHTML = '<span class="live-dot" aria-hidden="true"></span><span>Live</span>';
+                        wrap.appendChild(liveA);
+                        th.appendChild(wrap);
+                    } else {
+                        th.appendChild(a);
+                    }
                     var tdD = document.createElement("td");
                     tdD.textContent = firstSentence(d.getAttribute("data-desc"));
                     var tdA = document.createElement("td");
-                    tdA.textContent = d.getAttribute("data-area") || "";
+                    tdA.textContent = shortArea(d.getAttribute("data-area"));
                     var tdL = document.createElement("td");
-                    var lg = d.querySelector(".lang");
+                    var lg = d.querySelector(".lang-list") || d.querySelector(".lang");
                     if (lg) { tdL.appendChild(document.importNode(lg, true)); }
                     [th, tdD, tdA, tdL].forEach(function (c) { tr.appendChild(c); });
                     rows.push(tr);
@@ -393,20 +571,215 @@
             .catch(function () { /* keep the built-in order */ });
     })();
 
-    /* ---- Photo decks ---- */
+    /* ---- Multi-language codebase stacks (>2% per repo, ignoring "Other") ---- */
+
+    (function languagesFeed() {
+        var src = document.querySelector('meta[name="languages-src"]');
+        if (!src || !window.fetch) { return; }
+
+        function applyLangMap(repos) {
+            if (!repos || typeof repos !== "object") { return; }
+            document.querySelectorAll("[data-repo]").forEach(function (el) {
+                var repo = el.getAttribute("data-repo");
+                var langs = repo && Array.isArray(repos[repo])
+                    ? repos[repo].filter(function (l) { return typeof l === "string" && l.trim() && l.trim().toLowerCase() !== "other"; })
+                    : null;
+                if (!langs || !langs.length) { return; }
+                el.setAttribute("data-langs", langs.join(", "));
+                el.setAttribute("data-lang", langs[0]);
+                var fallbackIcon = el.getAttribute("data-lang-icon");
+                var listEl = makeLangList(langs, fallbackIcon);
+                var stack = el.querySelector(".proj__stack");
+                if (stack) {
+                    stack.innerHTML = "";
+                    stack.appendChild(listEl);
+                } else if (el.tagName === "TR") {
+                    var cells = el.querySelectorAll("td");
+                    var last = cells[cells.length - 1];
+                    if (last) {
+                        last.innerHTML = "";
+                        last.appendChild(listEl);
+                    }
+                }
+                if (el.hasAttribute("data-haystack")) {
+                    var hay = el.getAttribute("data-haystack") || "";
+                    var extra = langs.join(" ").toLowerCase();
+                    if (hay.indexOf(extra) === -1) {
+                        el.setAttribute("data-haystack", (hay + " " + extra).trim());
+                    }
+                }
+            });
+        }
+
+        fetch(src.content, { cache: "no-cache" })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+                if (data && data.repos) { applyLangMap(data.repos); }
+            })
+            .catch(function () { /* keep the built-in single language */ });
+    })();
+
+    /* ---- Project blacklist (hide repos listed in data/blacklist.json) ---- */
+
+    (function blacklistFeed() {
+        var src = document.querySelector('meta[name="blacklist-src"]');
+        if (!src || !window.fetch) { return; }
+
+        fetch(src.content, { cache: "no-cache" })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+                if (!data || !Array.isArray(data.blacklist) || !data.blacklist.length) { return; }
+                var blocked = {};
+                data.blacklist.forEach(function (n) {
+                    if (typeof n === "string" && n.trim()) { blocked[n.trim().toLowerCase()] = true; }
+                });
+                var removed = false;
+                document.querySelectorAll("details.proj, table.index tbody tr[data-peek]").forEach(function (el) {
+                    var name = (el.getAttribute("data-repo") || el.getAttribute("data-name") || "").toLowerCase();
+                    if (name && blocked[name]) {
+                        el.remove();
+                        removed = true;
+                    }
+                });
+                if (removed && filters.length) {
+                    projects = Array.prototype.slice.call(document.querySelectorAll("[data-category]"));
+                    var catCounts = {};
+                    projects.forEach(function (p) {
+                        var c = p.getAttribute("data-category");
+                        catCounts[c] = (catCounts[c] || 0) + 1;
+                    });
+                    filters.forEach(function (btn) {
+                        var f = btn.getAttribute("data-filter");
+                        if (f === "all") { btn.textContent = "All " + projects.length; }
+                        else if (catCounts[f] !== undefined) {
+                            btn.textContent = btn.textContent.replace(/\(\d+\)$/, "(" + catCounts[f] + ")");
+                        }
+                    });
+                    applyProjects();
+                }
+            })
+            .catch(function () {});
+    })();
+
+    /* ---- Photo & screenshot decks + lightbox ---- */
 
     (function decks() {
         var AUTO_MS = 10000;
         var FLIP_OUT = 260;
         var FLIP_DONE = 760;
 
-        document.querySelectorAll("[data-deck]").forEach(function (deck) {
+        var allDecks = document.querySelectorAll("[data-deck]");
+        var lb = null;
+        var lbImg = null;
+        var lbCap = null;
+        var lbCount = null;
+        var lbPrev = null;
+        var lbNext = null;
+        var lbClose = null;
+        var lbCards = [];
+        var lbIndex = 0;
+        var lbReturnFocus = null;
+        var lbOpen = false;
+
+        function ensureLightbox() {
+            if (lb) { return; }
+            lb = document.createElement("div");
+            lb.className = "lightbox";
+            lb.hidden = true;
+            lb.setAttribute("role", "dialog");
+            lb.setAttribute("aria-modal", "true");
+            lb.setAttribute("aria-label", "Image preview");
+            lb.innerHTML =
+                '<div class="lightbox__backdrop" data-lb-close></div>' +
+                '<div class="lightbox__frame">' +
+                    '<figure class="lightbox__figure">' +
+                        '<img class="lightbox__img" alt="">' +
+                        '<figcaption class="lightbox__cap"></figcaption>' +
+                    '</figure>' +
+                    '<div class="lightbox__bar">' +
+                        '<button type="button" class="deck__btn" data-lb-prev>Prev</button>' +
+                        '<button type="button" class="deck__btn" data-lb-next>Next</button>' +
+                        '<span class="deck__count" data-lb-count></span>' +
+                        '<button type="button" class="deck__btn" data-lb-close>Close</button>' +
+                    '</div>' +
+                '</div>';
+            document.body.appendChild(lb);
+            lbImg = lb.querySelector(".lightbox__img");
+            lbCap = lb.querySelector(".lightbox__cap");
+            lbCount = lb.querySelector("[data-lb-count]");
+            lbPrev = lb.querySelector("[data-lb-prev]");
+            lbNext = lb.querySelector("[data-lb-next]");
+            lbClose = lb.querySelector(".lightbox__bar [data-lb-close]");
+
+            lb.addEventListener("click", function (e) {
+                if (e.target.hasAttribute("data-lb-close")) { closeLightbox(); }
+            });
+            lbPrev.addEventListener("click", function () { stepLightbox(-1); });
+            lbNext.addEventListener("click", function () { stepLightbox(1); });
+            document.addEventListener("keydown", function (e) {
+                if (!lbOpen) { return; }
+                if (e.key === "Escape") { e.preventDefault(); closeLightbox(); }
+                else if (e.key === "ArrowRight") { e.preventDefault(); stepLightbox(1); }
+                else if (e.key === "ArrowLeft") { e.preventDefault(); stepLightbox(-1); }
+            });
+            document.addEventListener("themechange", function () {
+                if (lbOpen) { paintLightbox(); }
+            });
+        }
+
+        function paintLightbox() {
+            var card = lbCards[lbIndex];
+            if (!card) { return; }
+            var img = card.querySelector("img");
+            var fc = card.querySelector("figcaption");
+            lbImg.src = img ? img.currentSrc || img.src : "";
+            lbImg.alt = img ? img.alt : "";
+            lbCap.textContent = fc ? fc.textContent : "";
+            lbCount.textContent = (lbIndex + 1) + " / " + lbCards.length;
+            var multi = lbCards.length > 1;
+            lbPrev.hidden = !multi;
+            lbNext.hidden = !multi;
+        }
+
+        function openLightbox(cards, index, trigger) {
+            ensureLightbox();
+            lbCards = cards;
+            lbIndex = Math.max(0, Math.min(index, cards.length - 1));
+            lbReturnFocus = trigger || document.activeElement;
+            lbOpen = true;
+            paintLightbox();
+            lb.hidden = false;
+            document.documentElement.classList.add("has-lightbox");
+            lbClose.focus();
+            document.dispatchEvent(new CustomEvent("lightboxchange"));
+        }
+
+        function stepLightbox(dir) {
+            if (!lbCards.length) { return; }
+            lbIndex = (lbIndex + dir + lbCards.length) % lbCards.length;
+            paintLightbox();
+        }
+
+        function closeLightbox() {
+            if (!lbOpen) { return; }
+            lbOpen = false;
+            lb.hidden = true;
+            document.documentElement.classList.remove("has-lightbox");
+            if (lbReturnFocus && lbReturnFocus.focus) { lbReturnFocus.focus(); }
+            lbReturnFocus = null;
+            document.dispatchEvent(new CustomEvent("lightboxchange"));
+        }
+
+        allDecks.forEach(function (deck) {
             var stage = deck.querySelector("[data-deck-stage]");
+            var bar = deck.querySelector(".deck__bar");
             var cards = Array.prototype.slice.call(deck.querySelectorAll(".deck__card"));
             var count = deck.querySelector("[data-deck-count]");
             var caption = deck.querySelector("[data-deck-caption]");
             var playBtn = deck.querySelector("[data-deck-play]");
             var nextBtn = deck.querySelector("[data-deck-next]");
+            var prevBtn = deck.querySelector("[data-deck-prev]");
+            var zoomBtn = deck.querySelector("[data-deck-zoom]");
             var n = cards.length;
             var order = cards.slice();
             var mode = "";
@@ -423,6 +796,25 @@
             if (n < 2) { return; }
             deck.style.setProperty("--deck-ms", AUTO_MS + "ms");
 
+            /* Enhance bar with Prev and Enlarge buttons if not already in markup */
+            if (bar && nextBtn && !prevBtn) {
+                prevBtn = document.createElement("button");
+                prevBtn.type = "button";
+                prevBtn.className = "deck__btn";
+                prevBtn.setAttribute("data-deck-prev", "");
+                prevBtn.textContent = "Prev";
+                bar.insertBefore(prevBtn, nextBtn);
+            }
+            if (bar && !zoomBtn) {
+                zoomBtn = document.createElement("button");
+                zoomBtn.type = "button";
+                zoomBtn.className = "deck__btn";
+                zoomBtn.setAttribute("data-deck-zoom", "");
+                zoomBtn.textContent = "Enlarge";
+                if (playBtn) { bar.insertBefore(zoomBtn, playBtn); }
+                else { bar.appendChild(zoomBtn); }
+            }
+
             function paint() {
                 order.forEach(function (c, i) {
                     c.style.setProperty("--i", i);
@@ -437,7 +829,7 @@
             }
 
             function running() {
-                return mode === "deck" && userPlaying && !hovered && !focused && inView && !document.hidden && !reduce;
+                return mode === "deck" && userPlaying && !hovered && !focused && inView && !document.hidden && !lbOpen && !reduce;
             }
 
             function schedule() {
@@ -491,6 +883,9 @@
                         c.style.removeProperty("--i");
                         c.classList.remove("is-far", "is-out");
                         c.removeAttribute("aria-hidden");
+                        c.setAttribute("tabindex", "0");
+                        c.setAttribute("role", "button");
+                        c.setAttribute("aria-label", "Enlarge image");
                     });
                     stage.removeAttribute("tabindex");
                     stage.removeAttribute("role");
@@ -498,6 +893,11 @@
                     window.clearTimeout(timer);
                     deck.classList.remove("is-running");
                 } else {
+                    cards.forEach(function (c) {
+                        c.removeAttribute("tabindex");
+                        c.removeAttribute("role");
+                        c.removeAttribute("aria-label");
+                    });
                     stage.setAttribute("tabindex", "0");
                     stage.setAttribute("role", "group");
                     stage.setAttribute("aria-roledescription", "photo stack");
@@ -515,13 +915,33 @@
             }
 
             /* controls */
-            stage.addEventListener("click", function () { flip(1); });
+            stage.addEventListener("click", function (e) {
+                if (mode === "grid") {
+                    var card = e.target.closest ? e.target.closest(".deck__card") : null;
+                    if (card) { openLightbox(cards, cards.indexOf(card), card); }
+                    return;
+                }
+                flip(1);
+            });
             stage.addEventListener("keydown", function (e) {
-                if (mode !== "deck") { return; }
+                if (mode === "grid") {
+                    var card = e.target.closest ? e.target.closest(".deck__card") : null;
+                    if (card && (e.key === "Enter" || e.key === " ")) {
+                        e.preventDefault();
+                        openLightbox(cards, cards.indexOf(card), card);
+                    }
+                    return;
+                }
                 if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") { e.preventDefault(); flip(1); }
                 else if (e.key === "ArrowLeft") { e.preventDefault(); flip(-1); }
             });
+            if (prevBtn) { prevBtn.addEventListener("click", function () { flip(-1); }); }
             if (nextBtn) { nextBtn.addEventListener("click", function () { flip(1); }); }
+            if (zoomBtn) {
+                zoomBtn.addEventListener("click", function () {
+                    openLightbox(cards, cards.indexOf(order[0]), zoomBtn);
+                });
+            }
             if (playBtn) {
                 playBtn.addEventListener("click", function () {
                     userPlaying = !userPlaying;
@@ -541,6 +961,7 @@
             });
             deck.addEventListener("focusout", function () { focused = false; schedule(); });
             document.addEventListener("visibilitychange", schedule);
+            document.addEventListener("lightboxchange", schedule);
 
             if ("IntersectionObserver" in window) {
                 new IntersectionObserver(function (entries) {
@@ -555,14 +976,34 @@
             if (details) { details.addEventListener("toggle", function () { window.requestAnimationFrame(measure); }); }
 
             measure();
-            if (!mode) { setMode(gallery ? "deck" : "deck"); }
+            if (!mode) { setMode("deck"); }
         });
 
-        /* open a Results drop-down when linked to by hash */
-        if (location.hash) {
-            var t = document.getElementById(location.hash.slice(1));
-            var d = t && t.querySelector ? t.querySelector("details.result") : null;
-            if (d) { d.open = true; }
+        /* open a Results or Project drop-down when linked to by hash (e.g. /projects/#libertum) */
+        function openFromHash() {
+            if (!location.hash) { return; }
+            var key = decodeURIComponent(location.hash.slice(1));
+            if (!key) { return; }
+            var t = document.getElementById(key);
+            var d = null;
+            if (t) {
+                d = t.tagName === "DETAILS" ? t : (t.querySelector ? t.querySelector("details.result, details.proj") : null);
+            }
+            if (!d) {
+                var low = key.toLowerCase();
+                document.querySelectorAll("details.proj[data-name]").forEach(function (el) {
+                    if (!d && (el.getAttribute("data-name") || "").toLowerCase() === low) { d = el; }
+                });
+            }
+            if (d) {
+                d.hidden = false;
+                d.open = true;
+                window.requestAnimationFrame(function () {
+                    d.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+                });
+            }
         }
+        openFromHash();
+        window.addEventListener("hashchange", openFromHash);
     })();
 })();

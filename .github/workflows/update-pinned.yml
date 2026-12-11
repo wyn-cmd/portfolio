@@ -24,16 +24,20 @@ jobs:
         run: node scripts/update-pinned.mjs data/pinned.json
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Read repository language breakdowns
+        run: node scripts/update-languages.mjs data/languages.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Refresh the contribution snake
         run: node scripts/update-snake.mjs assets
       - name: Commit if changed
         run: |
-          if [ -z "$(git status --porcelain -- data/pinned.json assets/snake-dark.svg assets/snake-light.svg)" ]; then
+          if [ -z "$(git status --porcelain -- data/pinned.json data/languages.json assets/snake-dark.svg assets/snake-light.svg)" ]; then
             echo "No change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/pinned.json assets/snake-dark.svg assets/snake-light.svg
-          git commit -m "Update pinned repos and contribution snake"
+          git add data/pinned.json data/languages.json assets/snake-dark.svg assets/snake-light.svg
+          git commit -m "Update pinned repos, languages, and contribution snake"
           git push
