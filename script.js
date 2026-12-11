@@ -513,9 +513,10 @@
                     tr.setAttribute("data-pinned", "");
                     var th = document.createElement("th");
                     th.setAttribute("scope", "row");
+                    var liveUrl = d.getAttribute("data-live");
                     var a = document.createElement("a");
                     var srcLink = d.querySelector('.proj__src a[href*="github.com"]') || d.querySelector(".proj__src a");
-                    a.href = srcLink ? srcLink.href : "https://github.com/wyn-cmd/" + encodeURIComponent(n);
+                    a.href = liveUrl || (srcLink ? srcLink.href : "https://github.com/wyn-cmd/" + encodeURIComponent(n));
                     a.target = "_blank";
                     a.rel = "noopener";
                     var ic = d.querySelector(".proj__icon");
@@ -523,7 +524,6 @@
                     var nm = document.createElement("span");
                     nm.textContent = n;
                     a.appendChild(nm);
-                    var liveUrl = d.getAttribute("data-live");
                     if (liveUrl) {
                         var wrap = document.createElement("span");
                         wrap.className = "proj-row-links";
