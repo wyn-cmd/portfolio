@@ -9,9 +9,19 @@ import path from "node:path";
 const login = process.env.PINNED_LOGIN || "wyn-cmd";
 const out = process.argv[2] || "data/pinned.json";
 
+let blacklist = new Set();
+try {
+  const bl = JSON.parse(fs.readFileSync("data/blacklist.json", "utf8"));
+  if (Array.isArray(bl.blacklist)) {
+    blacklist = new Set(bl.blacklist.map((s) => String(s).toLowerCase()));
+  }
+} catch {}
+
 const query = `query($login: String!) { user(login: $login) { pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository { name } } } } }`;
 const raw = execFileSync("gh", ["api", "graphql", "-f", `query=${query}`, "-F", `login=${login}`], { encoding: "utf8" });
-const names = (JSON.parse(raw).data?.user?.pinnedItems?.nodes ?? []).map((n) => n && n.name).filter(Boolean);
+const names = (JSON.parse(raw).data?.user?.pinnedItems?.nodes ?? [])
+  .map((n) => n && n.name)
+  .filter((n) => n && !blacklist.has(n.toLowerCase()));
 
 if (names.length === 0) {
   // Never replace a good list with an empty one (an API hiccup, or a profile with nothing pinned).
