@@ -17,6 +17,15 @@
     "character-forge": [
       "Python"
     ],
+    "Classes-Quiz-Exercise": [
+      "Python"
+    ],
+    "Classy-Hangman": [
+      "Python"
+    ],
+    "clockfold": [
+      "Python"
+    ],
     "corrupter": [
       "Python"
     ],
@@ -41,6 +50,15 @@
     "evtx-triage": [
       "Python"
     ],
+    "fat-lint": [
+      "Python"
+    ],
+    "Formalifier": [
+      "Python"
+    ],
+    "Fuzzy-Movie-Exercise": [
+      "Python"
+    ],
     "glyph-audit": [
       "Python"
     ],
@@ -51,6 +69,9 @@
       "Python"
     ],
     "Honeypotplusplus": [
+      "Python"
+    ],
+    "http-headers-audit": [
       "Python"
     ],
     "IDE_code": [
@@ -76,6 +97,12 @@
       "Python"
     ],
     "Machine-Predictor": [
+      "Python"
+    ],
+    "magic-lint": [
+      "Python"
+    ],
+    "Maze-Solver": [
       "Python"
     ],
     "mcp-config-audit": [
@@ -112,10 +139,21 @@
     "port-sentinel": [
       "C++"
     ],
+    "portfolio": [
+      "HTML",
+      "JavaScript",
+      "CSS"
+    ],
+    "PRG2-T08-09": [
+      "C#"
+    ],
     "prime-keys": [
       "Python"
     ],
     "pyAesBrute": [
+      "Python"
+    ],
+    "PyDiary": [
       "Python"
     ],
     "pyvault": [
@@ -124,12 +162,17 @@
     "rag-from-scratch": [
       "Python"
     ],
+    "reqsquat": [
+      "Python"
+    ],
     "S.I.D": [
       "C++"
     ],
+    "schema-delta": [
+      "Python"
+    ],
     "senitel": [
-      "Python",
-      "Shell"
+      "Python"
     ],
     "sift-agent": [
       "Python"
@@ -138,8 +181,23 @@
       "Python",
       "HTML"
     ],
+    "skills-review-pull-requests": [
+      "HTML"
+    ],
     "sqlite-carve": [
       "Python"
+    ],
+    "srt-lint": [
+      "Python"
+    ],
+    "Streamer-CSV": [
+      "Python"
+    ],
+    "Sunshine-Farm": [
+      "Python"
+    ],
+    "term-project": [
+      "HTML"
     ],
     "To-Orpheus-Or-Not": [
       "Python"
@@ -151,10 +209,17 @@
       "Python",
       "Shell"
     ],
+    "web": [
+      "HTML",
+      "CSS"
+    ],
     "Web-Post-Scraper": [
       "Python"
     ],
     "workflow-pin-audit": [
+      "Python"
+    ],
+    "zip-audit": [
       "Python"
     ]
   }
