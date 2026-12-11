@@ -7,12 +7,12 @@
 <meta name="languages-src" content="../data/languages.json">
 <meta name="blacklist-src" content="../data/blacklist.json">
 <title>Projects | Wynston Wong</title>
-<meta name="description" content="All 67 public projects by Wynston Wong across security &amp; forensics, AI &amp; machine learning, systems &amp; tooling, &amp; coursework, each linked to its source.">
+<meta name="description" content="All 69 public projects by Wynston Wong across security &amp; forensics, AI &amp; machine learning, systems &amp; tooling, &amp; coursework, each linked to its source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wyn-cmd.github.io/portfolio/projects/">
 <meta property="og:site_name" content="Wynston Wong">
 <meta property="og:title" content="Projects | Wynston Wong">
-<meta property="og:description" content="All 67 public projects by Wynston Wong across security &amp; forensics, AI &amp; machine learning, systems &amp; tooling, &amp; coursework, each linked to its source.">
+<meta property="og:description" content="All 69 public projects by Wynston Wong across security &amp; forensics, AI &amp; machine learning, systems &amp; tooling, &amp; coursework, each linked to its source.">
 <meta property="og:image" content="https://wyn-cmd.github.io/portfolio/assets/profile/wynston-profile.jpg">
 <meta property="og:image:alt" content="Portrait of Wynston Wong">
 <meta name="twitter:card" content="summary_large_image">
@@ -138,18 +138,18 @@ try {
 <section class="section">
 <div class="container">
 <div class="head">
-<h1 class="display-s">Sixty-seven things I have built &amp; shipped</h1>
+<h1 class="display-s">Sixty-nine things I have built &amp; shipped</h1>
 <p class="lead">Every entry links to its source on GitHub.</p>
 </div>
 <div class="filters" role="group" aria-label="Filter projects by area">
-<button class="filter" type="button" data-filter="all" aria-pressed="true">All 67</button>
-<button class="filter" type="button" data-filter="security" aria-pressed="false">Security &amp; forensics (31)</button>
+<button class="filter" type="button" data-filter="all" aria-pressed="true">All 69</button>
+<button class="filter" type="button" data-filter="security" aria-pressed="false">Security &amp; forensics (32)</button>
 <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI &amp; machine learning (7)</button>
-<button class="filter" type="button" data-filter="systems" aria-pressed="false">Systems &amp; tooling (19)</button>
+<button class="filter" type="button" data-filter="systems" aria-pressed="false">Systems &amp; tooling (20)</button>
 <button class="filter" type="button" data-filter="coursework" aria-pressed="false">Coursework (10)</button>
 </div>
 <div class="grep"><label for="grep">grep</label><input id="grep" type="search" placeholder="name, tag, or area" autocomplete="off" spellcheck="false" aria-controls="proj-list"><button type="button" class="grep__clear" data-grep-clear hidden aria-label="Clear search">clear</button><kbd aria-hidden="true">/</kbd></div>
-<p class="count" data-count aria-live="polite">Showing 67 of 67 projects.</p>
+<p class="count" data-count aria-live="polite">Showing 69 of 69 projects.</p>
 <p class="pin-note"><svg class="ico ico--l " aria-hidden="true" focusable="false"><use href="#l-pin"/></svg><span>The repos pinned on my GitHub profile come first.</span></p>
 <div class="proj-list" id="proj-list">
 <details id="libertum" class="proj proj--pinned" data-category="systems" data-peek data-index="2" data-name="libertum" data-desc="Desktop word processor in Rust for long manuscripts, running on Windows, macOS, &amp; Linux, editing ODT, DOCX, RTF, Markdown, &amp; HTML directly &amp; exporting PDF, PDF/A-2b, EPUB 3, &amp; AO3-ready HTML." data-area="Systems &amp; tooling" data-lang="Rust" data-lang-icon="s-rust" data-repo="libertum" data-live="https://wyn-cmd.github.io/libertum/" data-shot="https://wyn-cmd.github.io/libertum/assets/main-dark.png" data-shot-dark="https://wyn-cmd.github.io/libertum/assets/main-dark.png" data-shot-light="https://wyn-cmd.github.io/libertum/assets/main-light.png" data-tags="GUI, Editor, Live, document, document-editing, document-editor, document-processing, docx, epub, mcp, odt, rust, word, word-processing, word-processor, ao3, cross-platform, desktop-app, markdown, pdf" data-pinned>
@@ -734,6 +734,22 @@ try {
 </div>
 </details>
 </div>
+<details class="proj" data-category="security" data-peek data-index="106" data-name="magic-lint" data-desc="Reads the first bytes of a file and flags the ones whose contents disagree with the extension: a .jpg that starts with a PE stub, a .pdf that is really a zip container, an .mp3 holding gzip data. Standard library only, 8 KiB per file, and it tells Office, EPUB and OpenDocument files apart from a plain archive rather than calling every .docx a zip." data-area="Security &amp; forensics" data-lang="Python" data-lang-icon="s-python" data-repo="magic-lint" data-tags="Magic bytes, Forensics, cli, file-signatures, forensics, linter, magic-bytes, python, security">
+<summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-scan-search"/></svg><span class="proj__title">magic-lint</span></span><span class="proj__area">Security &amp; forensics</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-python"/></svg><span>Python</span></span></span></summary>
+<div class="proj__panel">
+<p>Reads the first bytes of a file and flags the ones whose contents disagree with the extension: a .jpg that starts with a PE stub, a .pdf that is really a zip container, an .mp3 holding gzip data. Standard library only, 8 KiB per file, and it tells Office, EPUB and OpenDocument files apart from a plain archive rather than calling every .docx a zip.</p>
+<p class="proj__tags">Magic bytes, Forensics, cli, file-signatures, forensics, linter, magic-bytes, python, security</p>
+<p class="proj__src"><a href="https://github.com/wyn-cmd/magic-lint" rel="noopener" target="_blank">View source on GitHub</a></p>
+</div>
+</details>
+<details class="proj" data-category="systems" data-peek data-index="107" data-name="fat-lint" data-desc="Checks a folder before it is copied to an SD card, USB stick or handheld flash card, and reports every name FAT32 or exFAT will mangle: illegal characters, names ending in a dot or a space, reserved DOS device names, case folded duplicates and paths past the Windows character budget. Reads names only and never opens a file." data-area="Systems &amp; tooling" data-lang="Python" data-lang-icon="s-python" data-repo="fat-lint" data-tags="FAT32, Flash cards, cli, cross-platform, exfat, fat32, filesystem, linter, python">
+<summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-hard-drive"/></svg><span class="proj__title">fat-lint</span></span><span class="proj__area">Systems &amp; tooling</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-python"/></svg><span>Python</span></span></span></summary>
+<div class="proj__panel">
+<p>Checks a folder before it is copied to an SD card, USB stick or handheld flash card, and reports every name FAT32 or exFAT will mangle: illegal characters, names ending in a dot or a space, reserved DOS device names, case folded duplicates and paths past the Windows character budget. Reads names only and never opens a file.</p>
+<p class="proj__tags">FAT32, Flash cards, cli, cross-platform, exfat, fat32, filesystem, linter, python</p>
+<p class="proj__src"><a href="https://github.com/wyn-cmd/fat-lint" rel="noopener" target="_blank">View source on GitHub</a></p>
+</div>
+</details>
 <p class="empty" data-empty hidden>No projects in this area yet.</p>
 </div>
 </section>

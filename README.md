@@ -9,7 +9,7 @@ Plain HTML, CSS & JavaScript. No build step, no dependencies, no framework, no p
 ## Pages
 
 - `index.html` - introduction, profile summary, six selected projects, featured Libertum, Pagewren & Miso Chat showcases, three focus areas & event highlights
-- `projects/index.html` - all 67 non-fork GitHub projects, split into security & forensics, AI & machine learning, systems & tooling, & coursework, with filter buttons, grep search & deep links (e.g. `projects/#libertum`, `projects/#pagewren`, `projects/#miso-chat`)
+- `projects/index.html` - all 69 public GitHub projects worth showing, split into security & forensics, AI & machine learning, systems & tooling, & coursework, with filter buttons, grep search & deep links (e.g. `projects/#libertum`, `projects/#pagewren`, `projects/#miso-chat`)
 - `experience/index.html` - education, work, the ten skill areas, competition results, leadership & volunteering, & referees
 - `contact/index.html` - contact channels & the kind of work I am looking for
 
@@ -56,7 +56,7 @@ Then visit http://localhost:8000/ & http://localhost:8000/projects/.
 
 - Add a project by copying an existing card in `projects/index.html` & setting `data-category` to `security`, `ai`, `systems` or `coursework`. The filter buttons pick it up automatically.
 - Add a page as `pagename/index.html`, reference the shared assets as `../style.css` & `../script.js`, then add it to the four nav blocks & both footer link lists.
-- Project counts are written by hand: the "All 67" filter button, the headline on the projects page & the stat blocks. Update them when the count changes.
+- Project counts are written by hand: the "All 69" filter button, the headline on the projects page & the stat blocks. Update them when the count changes.
 - To hide a repository from the portfolio, add its name to `data/blacklist.json`.
 - To link a live project webpage, add `data-live="<url>"` (and optionally `data-shot="<screenshot-path>"`) to the project's `<details>` in `projects/index.html` and add a `.proj__live-link` in its `.proj__panel`. Any project with `data-live` links directly to its product/project page on the home table instead of its GitHub repo.
 - Referee entries list names & roles only, on purpose. Do not add personal phone numbers or email addresses to this site.
