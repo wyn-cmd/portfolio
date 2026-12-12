@@ -177,6 +177,10 @@
     "sift-agent": [
       "Python"
     ],
+    "sift-code": [
+      "Go",
+      "HTML"
+    ],
     "simple-http-webserver": [
       "Python",
       "HTML"
