@@ -221,25 +221,80 @@
         el.textContent = String(new Date().getFullYear());
     });
 
-    /* ---- Scroll reveal and progress bar ---------------------- */
+    /* ---- Terminal heading decode, rule draw, & progress bar -------------- */
 
     if (!reduce && "IntersectionObserver" in window) {
-        var targets = document.querySelectorAll(".head, .statement-grid, .rows > li, .log > li, .skills > div, .facts > div, .index tbody tr, .split .plate-wrap, .band .container");
-        var io = new IntersectionObserver(function (entries) {
+        var GLYPHS = "0123456789abcdef/_#:>";
+
+        function decodeHeading(el) {
+            if (el.dataset.decoded) { return; }
+            el.dataset.decoded = "1";
+            var text = el.textContent || "";
+            if (!text.trim()) { return; }
+            el.setAttribute("aria-label", text);
+            el.classList.add("is-decoding");
+            var len = text.length;
+            var duration = Math.min(740, Math.max(420, len * 25));
+            var start = 0;
+
+            function step(now) {
+                if (!start) { start = now; }
+                var t = Math.min(1, (now - start) / duration);
+                var settled = Math.floor(t * len);
+                var out = "";
+                for (var i = 0; i < len; i++) {
+                    var ch = text.charAt(i);
+                    if (i < settled || /[\s,&?'":.-]/.test(ch)) {
+                        out += ch;
+                    } else if (i < settled + 5) {
+                        out += GLYPHS.charAt((i * 7 + Math.floor(now / 52)) % GLYPHS.length);
+                    } else {
+                        out += ch;
+                    }
+                }
+                el.textContent = out;
+                if (t < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    el.textContent = text;
+                    el.classList.remove("is-decoding");
+                }
+            }
+
+            window.requestAnimationFrame(step);
+        }
+
+        var ruled = document.querySelectorAll(".section--ruled");
+        var ruleIo = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add("is-in");
-                    io.unobserve(entry.target);
+                    entry.target.classList.add("is-scanned");
+                    ruleIo.unobserve(entry.target);
                 }
             });
-        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-        targets.forEach(function (el, i) {
-            if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
-                return; /* already on screen at load: leave it visible */
+        }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+        ruled.forEach(function (sec) {
+            if (sec.getBoundingClientRect().top < window.innerHeight * 0.92) {
+                return; /* already on screen at load */
             }
-            el.classList.add("reveal");
-            el.style.transitionDelay = (i % 4) * 50 + "ms";
-            io.observe(el);
+            sec.classList.add("rule-watch");
+            ruleIo.observe(sec);
+        });
+
+        var headings = document.querySelectorAll("main .section h2");
+        var headIo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    decodeHeading(entry.target);
+                    headIo.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.2 });
+        headings.forEach(function (h) {
+            if (h.getBoundingClientRect().top < window.innerHeight * 0.9) {
+                return; /* already on screen at load */
+            }
+            headIo.observe(h);
         });
     }
 
@@ -266,6 +321,7 @@
     var LANG_ICONS = {
         "Python": "s-python",
         "Rust": "s-rust",
+        "Go": "s-go",
         "C++": "s-cplusplus",
         "C#": "s-csharp",
         "HTML": "s-html5",
