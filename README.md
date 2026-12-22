@@ -48,7 +48,7 @@ Then visit http://localhost:8000/ & http://localhost:8000/projects/.
 
 - Light & dark palettes are driven by `data-theme` on the `<html>` element. Dark is the default. The choice is stored under the `portfolio-theme` key in localStorage & applied by a small inline script in each page head, before first paint, so there is no flash of the wrong palette.
 - Motion respects `prefers-reduced-motion`.
-- The design is the "Terminal" look: IBM Plex Sans & JetBrains Mono, one sky-blue accent, a typed prompt in the hero.
+- The design uses Schibsted Grotesk & JetBrains Mono, one blue/cyan accent, and 2 or 3 drifting ambient background circles chosen on load.
 - Photo & screenshot galleries (`data-deck`) flip like a deck of cards on click & every 10 seconds, with Prev/Next controls and an Enlarge lightbox; inside Results & Project drop-downs (`data-gallery`) they show as a grid when they fit.
 - The site has no external runtime dependencies beyond an optional Google Fonts link. It falls back to a system font stack offline.
 

@@ -1062,4 +1062,32 @@
         openFromHash();
         window.addEventListener("hashchange", openFromHash);
     })();
+
+    /* ambient drifting background circles (2 or 3 chosen at random each load) */
+    (function () {
+        if (!document.body || document.querySelector(".ambient-field")) { return; }
+        function randBetween(a, b) { return a + Math.random() * (b - a); }
+        var field = document.createElement("span");
+        field.className = "ambient-field";
+        field.setAttribute("aria-hidden", "true");
+        var count = Math.random() < 0.5 ? 2 : 3;
+        var dark = document.documentElement.getAttribute("data-theme") !== "light";
+        for (var i = 0; i < count; i++) {
+            var c = document.createElement("span");
+            c.className = "ambient-circle";
+            c.style.setProperty("--tone", "var(--tone-" + ((i % 3) + 1) + ")");
+            c.style.setProperty("--a", Math.round(randBetween(dark ? 13 : 9, dark ? 23 : 17)) + "%");
+            c.style.setProperty("--s", randBetween(26, 46).toFixed(1) + "cqmax");
+            for (var k = 0; k < 4; k++) {
+                c.style.setProperty("--x" + k, randBetween(-10, 110).toFixed(1) + "cqw");
+                c.style.setProperty("--y" + k, randBetween(-10, 110).toFixed(1) + "cqh");
+            }
+            var pace = (71 + Math.floor(Math.random() * 10)) / 0.95;
+            var start = Math.random();
+            c.style.setProperty("--cd", pace.toFixed(1) + "s");
+            c.style.setProperty("--cs", (-start * pace).toFixed(1) + "s");
+            field.appendChild(c);
+        }
+        document.body.prepend(field);
+    })();
 })();
