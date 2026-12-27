@@ -7,12 +7,12 @@
 <meta name="languages-src" content="../data/languages.json">
 <meta name="blacklist-src" content="../data/blacklist.json">
 <title>Projects | Wynston Wong</title>
-<meta name="description" content="All 70 public projects by Wynston Wong across security &amp; forensics, AI &amp; machine learning, systems &amp; tooling, &amp; coursework, each linked to its source.">
+<meta name="description" content="All 71 public projects by Wynston Wong across security &amp; forensics, AI &amp; machine learning, systems &amp; tooling, &amp; coursework, each linked to its source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wyn-cmd.github.io/portfolio/projects/">
 <meta property="og:site_name" content="Wynston Wong">
 <meta property="og:title" content="Projects | Wynston Wong">
-<meta property="og:description" content="All 70 public projects by Wynston Wong across security &amp; forensics, AI &amp; machine learning, systems &amp; tooling, &amp; coursework, each linked to its source.">
+<meta property="og:description" content="All 71 public projects by Wynston Wong across security &amp; forensics, AI &amp; machine learning, systems &amp; tooling, &amp; coursework, each linked to its source.">
 <meta property="og:image" content="https://wyn-cmd.github.io/portfolio/assets/profile/wynston-profile.jpg">
 <meta property="og:image:alt" content="Portrait of Wynston Wong">
 <meta name="twitter:card" content="summary_large_image">
@@ -138,18 +138,18 @@ try {
 <section class="section">
 <div class="container">
 <div class="head">
-<h1 class="display-s">Seventy things I have built &amp; shipped</h1>
+<h1 class="display-s">Seventy-one things I have built &amp; shipped</h1>
 <p class="lead">Every entry links to its source on GitHub.</p>
 </div>
 <div class="filters" role="group" aria-label="Filter projects by area">
-<button class="filter" type="button" data-filter="all" aria-pressed="true">All 70</button>
+<button class="filter" type="button" data-filter="all" aria-pressed="true">All 71</button>
 <button class="filter" type="button" data-filter="security" aria-pressed="false">Security &amp; forensics (32)</button>
 <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI &amp; machine learning (8)</button>
-<button class="filter" type="button" data-filter="systems" aria-pressed="false">Systems &amp; tooling (20)</button>
+<button class="filter" type="button" data-filter="systems" aria-pressed="false">Systems &amp; tooling (21)</button>
 <button class="filter" type="button" data-filter="coursework" aria-pressed="false">Coursework (10)</button>
 </div>
 <div class="grep"><label for="grep">grep</label><input id="grep" type="search" placeholder="name, tag, or area" autocomplete="off" spellcheck="false" aria-controls="proj-list"><button type="button" class="grep__clear" data-grep-clear hidden aria-label="Clear search">clear</button><kbd aria-hidden="true">/</kbd></div>
-<p class="count" data-count aria-live="polite">Showing 70 of 70 projects.</p>
+<p class="count" data-count aria-live="polite">Showing 71 of 71 projects.</p>
 <p class="pin-note"><svg class="ico ico--l " aria-hidden="true" focusable="false"><use href="#l-pin"/></svg><span>The repos pinned on my GitHub profile come first.</span></p>
 <div class="proj-list" id="proj-list">
 <details id="libertum" class="proj proj--pinned" data-category="systems" data-peek data-index="2" data-name="libertum" data-desc="Desktop word processor in Rust for long manuscripts, running on Windows, macOS, &amp; Linux, editing ODT, DOCX, RTF, Markdown, &amp; HTML directly &amp; exporting PDF, PDF/A-2b, EPUB 3, &amp; AO3-ready HTML." data-area="Systems &amp; tooling" data-lang="Rust" data-lang-icon="s-rust" data-repo="libertum" data-live="https://wyn-cmd.github.io/libertum/" data-shot="https://wyn-cmd.github.io/libertum/assets/main-dark.png" data-shot-dark="https://wyn-cmd.github.io/libertum/assets/main-dark.png" data-shot-light="https://wyn-cmd.github.io/libertum/assets/main-light.png" data-tags="GUI, Editor, Live, document, document-editing, document-editor, document-processing, docx, epub, mcp, odt, rust, word, word-processing, word-processor, ao3, cross-platform, desktop-app, markdown, pdf" data-pinned>
@@ -813,6 +813,15 @@ try {
 <p>Inspects filenames only &amp; never opens file contents.</p>
 <p class="proj__tags">FAT32, Flash cards, cli, cross-platform, exfat, fat32, filesystem, linter, python</p>
 <p class="proj__src"><a href="https://github.com/wyn-cmd/fat-lint" rel="noopener" target="_blank">View source on GitHub</a></p>
+</div>
+</details>
+<details id="cuttlefish-terminal" class="proj" data-category="systems" data-peek data-index="109" data-name="cuttlefish-terminal" data-desc="Terminal emulator for Cutefish rebuilt on libghostty-vt with battery life in mind: an idle window stops the cursor timer, output is taken in once per frame, hidden tabs draw nothing, and repaints cover only the cells that changed. Measured about half the CPU time of cutefish-terminal on the same workloads." data-area="Systems &amp; tooling" data-lang="C++" data-lang-icon="s-cplusplus" data-repo="cuttlefish-terminal" data-tags="C++, Terminal emulator, Cutefish, cpp, libghostty-vt, linux, performance">
+<summary><span class="proj__name"><svg class="ico ico--l proj__icon" aria-hidden="true" focusable="false"><use href="#l-terminal"/></svg><span class="proj__title">cuttlefish-terminal</span></span><span class="proj__area">Systems &amp; tooling</span><span class="proj__stack"><span class="lang"><svg class="ico ico--s lang__icon" aria-hidden="true" focusable="false"><use href="#s-cplusplus"/></svg><span>C++</span></span></span></summary>
+<div class="proj__panel">
+<p>Terminal emulator for Cutefish rebuilt on libghostty-vt with battery life in mind: an idle window stops the cursor timer, output that arrives faster than the screen refreshes is taken in once per frame, hidden tabs draw nothing, and a cursor blink repaints the cells around the cursor instead of its row. On the workloads measured against cutefish-terminal it cuts CPU time by about half and GPU time by 30 to 50 percent, and an idle process wakes once or twice in 20 seconds rather than 131 and 166 times.</p>
+<p>Keeps cutefish-terminal's features and look, and installs beside it as <code>cuttlefish-terminal</code> with its own settings file. Typing, parsing, scrollback, selection, search, and input encoding come from libghostty-vt; the pty, the drawing on cutefish-toolkit, and the windows are its own. Colour schemes carry the published palettes of Catppuccin, Dracula, Gruvbox, Nord, Solarized, Tokyo Night, Tomorrow Night and Atom One Dark and Light, shell integration follows Ghostty's, and <code>tests/viewbench</code> compares the two terminals headless. MIT, C++ with CMake.</p>
+<p class="proj__tags">C++, Terminal emulator, Cutefish, cpp, libghostty-vt, linux, performance</p>
+<p class="proj__src"><a href="https://github.com/wyn-cmd/cuttlefish-terminal" rel="noopener" target="_blank">View source on GitHub</a></p>
 </div>
 </details>
 </div>
