@@ -35,6 +35,9 @@
     "csv-preflight": [
       "Python"
     ],
+    "cuttlefish-terminal": [
+      "C++"
+    ],
     "dirguard": [
       "Python"
     ],
